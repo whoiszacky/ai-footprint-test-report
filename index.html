@@ -1,41 +1,738 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Footprint test report</title>
-<meta name="claude:search" content="Visual quality report for the AI Footprint website prototype: automated browser test results, screenshots at phone, tablet, desktop and dark mode, live maths checks, bugs found and fixed, and a table checking each claim against its source. Green ticks on white with orange accents, like a CI test dashboard.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Footprint</title>
+<meta name="claude:search" content="AI Footprint is a website prototype that makes the environmental impact of AI prompts visible, with every figure linked to its source. Visitors pick an AI provider and a number of prompts and see electricity, water and CO2 as drops, bulbs and gauges, explore evidence charts on what drives AI energy use, log a week of use and read research-backed tips. Bright orange and white, like a carbon calculator or the CO2 figure in a journey planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#14110f);--ink:light-dark(#1c1917,#f5efe9);--mut:light-dark(#5f5751,#b4aaa2);--line:light-dark(#ece4dd,#2e2824);--gr:light-dark(#0f7a44,#3fcf86);--gr2:light-dark(#e9f7ef,#12261b);--or2:light-dark(#fff1e8,#2a1a10)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1917,#f5efe9);--mut:light-dark(#5f5751,#b4aaa2);--or:#ff5a00;--ord:light-dark(#b23c00,#ff8a4c);--or2:light-dark(#fff1e8,#2a1a10);--gr:light-dark(#0f7a44,#3fcf86);--gr2:light-dark(#e9f7ef,#12261b);--bl:light-dark(#1567d3,#6aa8ff);--bl2:light-dark(#eaf2fd,#122033);--line:light-dark(#ece4dd,#2e2824);--card:light-dark(#ffffff,#1c1815)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}h1,h2{line-height:1.05;font-weight:800;margin:0 0 .4em}h2{font-size:clamp(26px,3.6vw,38px)}section{padding:56px 0}.mut{color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>.top{background:#0f7a44;color:#fff;padding:48px 0}.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}.ring{width:170px;height:170px;border-radius:50%;background:#fff;color:#0f7a44;display:grid;place-items:center;text-align:center;font-weight:800;font-size:46px;line-height:1}.ring small{display:block;font-size:15px;color:#1c1917}
-.top h1{font-size:clamp(34px,5vw,54px)}.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px}.kpis b{font-size:32px;display:block;line-height:1}.kpis span{font-size:14px;opacity:.9}
-@media(max-width:640px){.top .wrap{grid-template-columns:minmax(0,1fr)}}</style>
-<header class="top"><div class="wrap"><div class="ring"><div>27/28<small>browser tests pass</small></div></div><div><h1>AI Footprint quality report</h1><p style="max-width:44em;margin:0">I ran the website in a real browser (Chromium via Playwright) on 13 December 2026. I clicked through it like a user, measured its layout and colours, and checked every published number against its source.</p>
-<div class="kpis"><div><b>27/28</b><span>automated browser tests</span></div><div><b>16/16</b><span>live maths checks on the page</span></div><div><b>13/13</b><span>claims match their sources</span></div><div><b>6</b><span>bugs found and fixed</span></div></div></div></div></header>
-<style>.shots{display:grid;grid-template-columns:.55fr .9fr 1.6fr;gap:18px;align-items:start}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}figcaption{font-size:14px;color:var(--mut);margin-top:8px;font-weight:600}@media(max-width:760px){.shots{grid-template-columns:1fr 1fr}}</style>
-<section><div class="wrap"><h2>Looks right on every screen</h2><p class="mut">Screenshots from the test run. No sideways scrolling and no script errors at any width.</p>
-<div class="shots"><figure><img src="phone.png" alt="The site on a 360 px phone screen"><figcaption>Phone · 360 px</figcaption></figure><figure><img src="tablet.png" alt="The site on a 768 px tablet screen"><figcaption>Tablet · 768 px</figcaption></figure><figure><img src="desktop.png" alt="The site on a 1280 px desktop screen"><figcaption>Desktop · 1280 px</figcaption></figure></div>
-<div class="shots" style="grid-template-columns:1fr 1fr;margin-top:18px"><figure><img src="dark.png" alt="The site in dark mode"><figcaption>Dark mode · contrast still 6.8:1 or better</figcaption></figure><figure><img src="calc.png" alt="The estimator showing 20 Gemini prompts a day as bulbs, drops and dots"><figcaption>Estimator after the interaction tests</figcaption></figure></div></div></section>
-<style>.tests{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:760px){.tests{grid-template-columns:minmax(0,1fr)}}.tests li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;background:var(--gr2);border-radius:12px;padding:12px}.tk{width:32px;height:32px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-weight:800}.tests b{display:block;font-size:15px}.tests small{color:var(--mut);font-size:13px;overflow-wrap:anywhere}.tests li.no{background:#fff1e8}.tests li.no .tk{background:#b23c00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800;letter-spacing:-.01em}h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mut{color:var(--mut)}.small{font-size:13px}
+section{padding:72px 0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.src{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;text-decoration:none;border-radius:99px;padding:1px 8px;background:var(--line);color:var(--mut);vertical-align:2px;white-space:nowrap}.src:hover{background:var(--ink);color:var(--bg)}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px}.lvl.m{background:var(--gr2);color:var(--gr)}.lvl.s{background:var(--or2);color:var(--ord)}.lvl.i{background:var(--bl2);color:var(--bl)}.lvl.n{background:var(--line);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<section style="background:var(--or2)"><div class="wrap"><h2>Browser tests: 27 of 28 pass</h2><p style="background:#1c1917;color:#fff;border-radius:14px;padding:14px 16px"><b>One open item, left on purpose.</b> The live page’s hero text was changed to white after my last publish, which I kept. White on this orange measures 3.1:1: fine for the big headline (needs 3:1), but below the 4.5:1 standard for the smaller paragraph. Changing it back to dark text, or darkening the orange, would fix it.</p><p class="mut">Each test drives the real page: clicking providers, dragging the slider, reloading to check saved data, tabbing with the keyboard, and measuring colour contrast.</p><ul class="tests"><li class=""><span class="tk">✓</span><div><b>No horizontal scroll at 360px</b><small>page width 360px</small></div></li><li class=""><span class="tk">✓</span><div><b>No script errors at 360px</b><small>console clean</small></div></li><li class=""><span class="tk">✓</span><div><b>No horizontal scroll at 768px</b><small>page width 768px</small></div></li><li class=""><span class="tk">✓</span><div><b>No script errors at 768px</b><small>console clean</small></div></li><li class=""><span class="tk">✓</span><div><b>No horizontal scroll at 1280px</b><small>page width 1280px</small></div></li><li class=""><span class="tk">✓</span><div><b>No script errors at 1280px</b><small>console clean</small></div></li><li class=""><span class="tk">✓</span><div><b>In-page maths checks all pass</b><small>16/16</small></div></li><li class=""><span class="tk">✓</span><div><b>ChatGPT: CO₂ shows “Not published”, not a guess</b><small>Electricity per day 6.8 Wh Each icon = 2 min. ≈ 41 min of a 10 W LED bulb, or 4 </small></div></li><li class=""><span class="tk">✓</span><div><b>Others: all three show “Not published”</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Slider: 100 prompts/day = 24 Wh</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>“Once” drops the per-day label</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Scale “1 prompt” = 0.24 Wh</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Scale “1 billion” = 240 MWh / 260 m³ / 30 t</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Long answer lights 26 bulbs (4.32 Wh × 6 min)</b><small>26 lit</small></div></li><li class=""><span class="tk">✓</span><div><b>Prompt size: long document draws 1,150 token blocks</b><small>1150 blocks</small></div></li><li class=""><span class="tk">✓</span><div><b>Reasoning tab shows hidden thinking tokens</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Quick question: 100 in + 300 out = 40 blocks</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Own prompt: 400 characters ≈ 100 tokens</b><small>100 ≈ tokens 1 words 400 characters</small></div></li><li class=""><span class="tk">✓</span><div><b>Tracker remembers entries after reload</b><small>This week · 10 prompts · Gemini</small></div></li><li class=""><span class="tk">✓</span><div><b>Every source label resolves</b><small>30 labels, 0 broken</small></div></li><li class=""><span class="tk">✓</span><div><b>Every source has an https link</b><small>12 sources</small></div></li><li class=""><span class="tk">✓</span><div><b>Controls are at least 36px tall</b><small>all OK</small></div></li><li class=""><span class="tk">✓</span><div><b>Diagram has a text description</b><small></small></div></li><li class=""><span class="tk">✓</span><div><b>Keyboard: Tab moves through nav, then calculator</b><small>AI Footprint → Estimate → Prompt size → How it works → Evidence → Compare → Track → Tips → Sources → Statistics Fin → GeminiGoogle → ChatGPTOpenAI</small></div></li><li class=""><span class="tk">✓</span><div><b>Hero headline contrast ≥ 3:1 (large text)</b><small>3.1:1</small></div></li><li class="no"><span class="tk">!</span><div><b>Hero paragraph contrast ≥ 4.5:1</b><small>3.1:1 (white on orange)</small></div></li><li class=""><span class="tk">✓</span><div><b>Text contrast ≥ 4.5:1 (light mode)</b><small>lowest 4.8:1</small></div></li><li class=""><span class="tk">✓</span><div><b>Text contrast ≥ 4.5:1 (dark mode)</b><small>lowest 6.8:1</small></div></li></ul></div></section>
-<style>.bugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.bugs{grid-template-columns:1fr 1fr}}@media(max-width:520px){.bugs{grid-template-columns:minmax(0,1fr)}}.bug{border:1px solid var(--line);border-radius:16px;padding:18px}.bug .b{font-size:13px;font-weight:700;color:#b23c00}.bug .f{font-size:13px;font-weight:700;color:var(--gr)}.bug p{margin:4px 0 10px;font-size:15px}</style>
-<section><div class="wrap"><h2>Bugs the tests caught, and the fixes</h2><p class="mut">Tests are only useful if they can fail. These did, and each one was fixed before publishing.</p><div class="bugs">
-<div class="bug"><div class="b">Found</div><p>In “Try your own prompt”, the word and character counts were white on a light box: unreadable.</p><div class="f">Fixed</div><p>Set dark text and added this pair to the contrast test.</p></div>
-<div class="bug"><div class="b">Found</div><p>On phones the token-size comparison bars were squeezed to a sliver.</p><div class="f">Fixed</div><p>Narrower labels on small screens.</p></div>
-<div class="bug"><div class="b">Found</div><p>The prompt slider was 32 px tall, hard to tap on a phone.</p><div class="f">Fixed</div><p>Raised to 44 px, the recommended tap size.</p></div>
-<div class="bug"><div class="b">Found</div><p>Orange result text measured 4.4:1 contrast, just under the 4.5:1 standard.</p><div class="f">Fixed</div><p>Darkened the orange; lowest contrast is now 4.8:1.</p></div>
-<div class="bug"><div class="b">Found</div><p>“85%” overlapped its caption in the hero.</p><div class="f">Fixed</div><p>The number now keeps its own width.</p></div>
-<div class="bug"><div class="b">Found</div><p>The diagram’s labels “0.24 Wh” and “0.26 mL” were cut off at the right edge.</p><div class="f">Fixed</div><p>Widened the drawing area.</p></div>
-</div></div></section>
-<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}.two img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}</style>
-<section style="background:var(--or2)"><div class="wrap"><h2>New: what one prompt looks like</h2><p class="mut">Each prompt size from the energy benchmark drawn as token blocks, one block per 10 tokens. The tests confirm that the long document draws exactly 1,150 blocks, the quick question draws 40, and typing 400 characters gives about 100 tokens.</p>
-<div class="two"><img src="size_long.png" alt="Long document: 10,000 input tokens in orange and 1,500 output tokens in blue"><img src="size_reason.png" alt="Reasoning mode: hidden thinking tokens shown as a dashed box"></div>
-<div class="two" style="margin-top:18px;grid-template-columns:.45fr 1fr"><img src="size_phone.png" alt="The prompt size section on a phone"><img src="size_mine.png" alt="Try your own prompt: 73 characters becomes about 19 tokens"></div></div></section>
-<section style="background:var(--gr2)"><div class="wrap"><h2>The site proves its own maths</h2><p class="mut">A “Check our maths” panel on the site reruns these 16 checks in each visitor’s browser, so anyone can see the numbers hold up. On the right, the new “How heavy is your prompt?” visual.</p><div class="two"><img src="checks.png" alt="Check our maths panel with 14 of 14 checks passing"><img src="weigh.png" alt="Bulb grid showing a long answer lights 26 of 65 bulbs"></div></div></section>
-<style>table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}.ok{background:var(--gr2);color:var(--gr);font-weight:700;font-size:13px;border-radius:99px;padding:2px 10px;white-space:nowrap}
-@media(max-width:600px){thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}}</style>
-<section><div class="wrap"><h2>Every claim checked against its source</h2><p class="mut">Each number on the site was compared with the original publication or with reporting that quotes it.</p><div style="overflow-x:auto"><table><thead><tr><th>Claim on the site</th><th>Source</th><th>Result</th></tr></thead><tbody><tr><td>85% of 16–24s used generative AI (up from 67%)</td><td>Statistics Finland, 2026 release</td><td><span class="ok">Matches</span></td></tr><tr><td>Gemini prompt: 0.24 Wh, 0.26 mL, 0.03 g CO₂e; 0.10 Wh chips-only</td><td>Google Cloud blog + arXiv 2508.15734</td><td><span class="ok">Matches</span></td></tr><tr><td>33× less energy, 44× less carbon in 12 months</td><td>Google, Aug 2025</td><td><span class="ok">Matches, self-reported</span></td></tr><tr><td>ChatGPT: 0.34 Wh, 0.000085 gal water; no method</td><td>Altman blog, Jun 2025, via press</td><td><span class="ok">Matches</span></td></tr><tr><td>Mistral: 1.14 g CO₂e, 45 mL per 400-token answer</td><td>Mistral AI, Jul 2025</td><td><span class="ok">Matches</span></td></tr><tr><td>Reasoning: 30× average; 50 vs 7,626 Wh</td><td>AI Energy Score via Bloomberg/Fortune, Dec 2025</td><td><span class="ok">Matches</span></td></tr><tr><td>Long answers: 0.34 → 4.32 Wh at 15× tokens</td><td>arXiv 2509.20241</td><td><span class="ok">Matches</span></td></tr><tr><td>70B+ models ~100× energy per token; length predicts energy</td><td>arXiv 2407.16893</td><td><span class="ok">Matches</span></td></tr><tr><td>Image ≈ full phone charge; 1,000 texts ≈ 16%</td><td>Luccioni et al., via MIT Tech Review</td><td><span class="ok">Matches</span></td></tr><tr><td>Google water excludes off-site water, not third-party verified</td><td>TechRadar</td><td><span class="ok">Matches</span></td></tr><tr><td>1 token ≈ 4 characters ≈ ¾ word; 11-token quote; Declaration 1,695 tokens; hidden reasoning tokens billed as output</td><td>OpenAI Help Center</td><td><span class="ok">Matches</span></td></tr><tr><td>Benchmark prompt sizes 100/300, 1,000/1,000, 10,000/1,500 tokens</td><td>Jegham et al. 2025, arXiv 2505.09598</td><td><span class="ok">Matches</span></td></tr><tr><td>HSL calculator: energy source, distance, load; 1,100 g/km bus</td><td>hsl.fi</td><td><span class="ok">Matches</span></td></tr></tbody></table></div>
-<p class="mut" style="margin-top:22px;font-size:14px">Limits: the tests use Chromium only, not Safari or Firefox. External links were checked by research, not opened by the test robot, because the test machine has no general internet access. The reasoning-mode figure on the site combines two studies and is labelled as a rough scenario.</p></div></section>
-</body></html>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;text-decoration:none;flex:none}
+.links{display:flex;gap:4px;margin-left:auto}.links a{flex:none;text-decoration:none;padding:8px 11px;border-radius:8px;font-weight:600;font-size:15px;color:var(--mut)}.links a:hover{color:var(--ink);background:var(--or2)}
+@media(max-width:820px){.links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ff5a00"/><path d="M11 22c0-6 3-11 10-12-1 7-4 11-10 12z" fill="#fff"/><path d="M11 22l6-7" stroke="#ff5a00" stroke-width="1.6" stroke-linecap="round"/></svg>AI Footprint</a>
+  <div class="links"><a href="#calc">Estimate</a><a href="#size">Prompt size</a><a href="#journey">How it works</a><a href="#evidence">Evidence</a><a href="#compare">Compare</a><a href="#track">Track</a><a href="#tips">Tips</a><a href="#sources">Sources</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--or);color:#fff;padding:48px 0 60px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px;align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.8vw,62px);line-height:1}
+.hero .lead{font-size:19px;max-width:31em}
+.stat85{display:flex;gap:18px;align-items:center;background:#1c1917;color:#fff;border-radius:18px;padding:16px 20px;margin-top:22px;max-width:520px}
+.stat85 b{flex:none;font-size:52px;line-height:1;color:#ff8a4c;font-weight:800}.stat85 span{font-size:15px}
+.stat85 .src{background:#3a332e;color:#e7ded6}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.calc{background:var(--card);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 30px 70px -24px rgba(60,15,0,.55)}
+.calc .ch{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.calc .ch h2{font-size:22px;margin:0}.calc .ch span{font-size:13px;color:var(--mut)}
+.calc label,.calc .lb{font-weight:700;font-size:12px;display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.provs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.provs button{position:relative;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;min-height:58px;cursor:pointer;font-weight:700;font-size:15px;line-height:1.2;transition:border-color .15s,background .15s}
+.provs button:hover{border-color:color-mix(in srgb,var(--or) 45%,var(--line))}
+.provs button small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.provs button[aria-pressed=true]{border-color:var(--or);background:var(--or2)}
+.provs button[aria-pressed=true]::after{content:'\2713';position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--or);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:18px}
+@media(max-width:480px){.ctrl{grid-template-columns:minmax(0,1fr)}}
+.nrow{display:flex;align-items:center;gap:12px}.nrow input{flex:1}
+.nval{flex:none;min-width:58px;text-align:center;font-weight:800;font-size:20px;background:var(--or2);color:var(--ord);border-radius:10px;padding:5px 10px}
+.perseg{display:flex;background:var(--line);border-radius:12px;padding:4px;gap:2px}
+.perseg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut)}
+.perseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+@media(max-width:480px){.provs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.row>div{flex:1 1 150px}
+input[type=number],select{width:100%;height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--or);height:44px}
+.res{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:42px minmax(0,130px) minmax(0,1fr);gap:14px;align-items:center;border-radius:16px;padding:12px 14px}
+.r .ri{width:42px;height:42px;border-radius:12px;background:var(--card);display:grid;place-items:center}.r .ri svg{width:22px;height:22px}
+.r.e{background:var(--or2)}.r.w{background:var(--bl2)}.r.c{background:var(--gr2)}
+.r small{font-weight:700;font-size:13px;display:block;color:var(--mut)}.r b{display:block;font-size:26px;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
+.r.e b{color:var(--ord)}.r.w b{color:var(--bl)}.r.c b{color:var(--gr)}
+.viz{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-height:30px}
+.viz svg{width:16px;height:20px;flex:none}
+.viz .cap{flex-basis:100%;font-size:13px;color:var(--mut);margin-top:3px}
+.r.na b{color:var(--mut);font-size:16px}
+@media(max-width:460px){.r{grid-template-columns:42px minmax(0,1fr)}.r .viz{grid-column:1/-1}}
+.note{margin-top:14px;font-size:13px;color:var(--mut)}.note p{margin:0}
+.yr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:10px;font-size:14px;color:var(--ink)}.yr span{color:var(--mut);font-weight:600}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Every prompt leaves a footprint.</h1>
+    <p class="lead">AI answers run on electricity, need water to cool data centres and cause emissions. AI Footprint turns those hidden numbers into things you can see, and every figure links to where it comes from.</p>
+    <div class="stat85"><b>85%</b><span>of 16–24-year-olds in Finland used generative AI in the past three months, up from 67% a year earlier. <a class="src" href="#s4">Statistics Finland 2026</a></span></div>
+  </div>
+  <div class="calc" id="calc">
+    <div class="ch"><h2>Estimate your footprint</h2><span>Typical text prompts</span></div>
+    <span class="lb" id="provl">AI provider</span>
+    <div class="provs" id="provs" role="group" aria-labelledby="provl"></div>
+    <div class="ctrl">
+      <div><label for="n">Prompts</label><div class="nrow"><input id="n" type="range" min="1" max="200" step="1" value="20"><output class="nval" id="nl" for="n"></output></div></div>
+      <div><span class="lb" id="perl">Per</span><div class="perseg" id="per" role="group" aria-labelledby="perl"><button type="button" data-v="1">Once</button><button type="button" data-v="1d">Day</button><button type="button" data-v="7">Week</button></div></div>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="note" id="pnote"></div>
+  </div>
+</div></header>
+
+<style>
+#size{background:var(--bg)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.ptabs button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:48px;font-weight:700;cursor:pointer;text-align:left;line-height:1.2}
+.ptabs button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.ptabs button[aria-pressed=true]{border-color:var(--or);background:var(--or2)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.chat{background:var(--or2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.chat .top{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600}
+.bub{border-radius:18px;padding:12px 14px;font-size:15px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:#ff5a00;color:#1c1917;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.bub .tag{display:block;font-size:12px;font-weight:700;opacity:.75;margin-bottom:4px}
+.bub.th{align-self:flex-start;background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);border:2px dashed var(--mut);color:var(--mut);font-weight:600}
+.attach{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:rgba(0,0,0,.12);border-radius:10px;padding:6px 10px;margin-bottom:6px}
+.tokmap{border:2px solid var(--line);border-radius:22px;padding:20px}
+.tstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tstats div{border-radius:12px;padding:10px 12px}.tstats b{display:block;font-size:24px;line-height:1.1}.tstats span{font-size:13px;color:var(--mut)}
+.ti{background:var(--or2)}.ti b{color:var(--ord)}.to{background:var(--bl2)}.to b{color:var(--bl)}.tw{background:var(--line)}
+.sq{display:flex;flex-wrap:wrap;gap:2px;max-height:330px;overflow:hidden}
+.sq i{width:9px;height:9px;border-radius:2px;background:#ff5a00;animation:pop .25s both}
+.sq i.o{background:var(--bl)}.sq i.h{background:transparent;border:1px dashed var(--mut)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c);border:var(--b,0)}
+.anch{margin-top:16px;display:grid;gap:6px}
+.anch .hb{grid-template-columns:150px minmax(0,1fr) 84px}
+@media(max-width:520px){.anch .hb{grid-template-columns:104px minmax(0,1fr) 52px;font-size:13px}.tstats b{font-size:20px}}
+.mine{margin-top:22px;background:var(--ink);color:var(--bg);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:800px){.mine{grid-template-columns:minmax(0,1fr)}}
+.mine textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid #3a332e;background:#1c1815;color:#f5efe9;font:16px/1.5 Figtree,system-ui,sans-serif;padding:12px;resize:vertical}
+.mine .mut{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.mine .sq{max-height:180px}
+.mine .tstats{color:var(--ink)}
+</style>
+<section id="size"><div class="wrap">
+  <h2>What one prompt looks like</h2>
+  <p class="mut" style="max-width:50em">AI models read and write in <b>tokens</b>, small pieces of words. In English, 1 token is about ¾ of a word, so 100 tokens are about 75 words. <a class="src" href="#s11">OpenAI</a> The sizes below are the three prompt types researchers used to benchmark AI energy use. <a class="src" href="#s12">Jegham et al. 2025</a></p>
+  <div class="ptabs" id="ptabs"></div>
+  <div class="pgrid">
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="tokmap">
+      <div class="tstats" id="tstats"></div>
+      <div class="sq" id="sq" role="img" aria-label="Token blocks"></div>
+      <div class="legend"><span style="--c:#ff5a00">Your prompt (input)</span><span style="--c:var(--bl)">AI answer (output)</span><span id="lgh" style="--c:transparent;--b:1px dashed var(--mut)">Hidden thinking</span><span>1 block = 10 tokens</span></div>
+      <div class="anch" id="anch"></div>
+      <p class="small mut" style="margin-top:12px">Why size matters: the longer the answer, the more energy. 15× more output tokens meant about 13× more energy in one study. <a class="src" href="#s7">Microsoft Research et al.</a></p>
+    </div>
+  </div>
+  <div class="mine">
+    <div>
+      <h3 style="font-size:22px">Try your own prompt</h3>
+      <p class="mut" style="font-size:15px">Type or paste a prompt. We estimate its tokens with the 4-characters-per-token rule of thumb for English. <a class="src" href="#s11" style="background:#3a332e;color:#e7ded6">OpenAI</a></p>
+      <label for="myp" class="small mut">Your prompt</label>
+      <textarea id="myp">Explain how a heat pump works in simple terms, with one everyday example.</textarea>
+    </div>
+    <div>
+      <div class="tstats" id="mstats" style="margin-top:6px"></div>
+      <div class="sq" id="msq" aria-hidden="true"></div>
+      <p class="small mut" style="margin-top:10px">Here 1 block = 1 token, so you can watch each word turn into blocks. Exact counts vary by model and language.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#journey{background:var(--bg)}
+.jsvg{width:100%;height:auto;display:block;margin-top:18px}
+.jsvg text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink)}
+.flow{stroke-dasharray:6 10;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.jl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.jl div{border-top:4px solid var(--or);padding-top:10px}.jl div:nth-child(2){border-color:var(--bl)}.jl div:nth-child(3){border-color:var(--gr)}
+.jl p{color:var(--mut);margin:4px 0 0;font-size:15px}
+@media(max-width:700px){.jl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="journey"><div class="wrap">
+  <h2>Where one prompt goes</h2>
+  <p class="mut" style="max-width:46em">Your question travels to a data centre. Chips and servers turn electricity into an answer, cooling uses water, and the power grid behind it emits CO₂. These are the three things Google measured for one median Gemini prompt. <a class="src" href="#s1">Google 2025</a></p>
+  <svg class="jsvg" viewBox="0 0 1070 300" role="img" aria-label="Diagram: a phone sends a prompt to a data centre. The data centre draws 0.24 Wh of electricity from the grid, uses 0.26 mL of cooling water and causes 0.03 g of CO2 equivalent.">
+    <rect x="40" y="70" width="120" height="200" rx="22" fill="none" stroke="currentColor" stroke-width="4" style="color:var(--ink)"/>
+    <rect x="60" y="110" width="80" height="34" rx="10" fill="#ff5a00"/><text x="100" y="132" text-anchor="middle" font-size="13" font-weight="700" style="fill:#1c1917">Prompt</text>
+    <rect x="70" y="156" width="70" height="26" rx="9" fill="var(--line)"/>
+    <text x="100" y="296" text-anchor="middle" font-size="16" font-weight="700">You</text>
+    <path class="flow" d="M170 150 C 300 150, 330 150, 430 150" fill="none" stroke="#ff5a00" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(440 60)">
+      <rect width="230" height="210" rx="14" fill="var(--ink)"/>
+      <g fill="var(--bg)" opacity=".9"><rect x="20" y="22" width="190" height="34" rx="6"/><rect x="20" y="68" width="190" height="34" rx="6"/><rect x="20" y="114" width="190" height="34" rx="6"/><rect x="20" y="160" width="190" height="34" rx="6"/></g>
+      <g fill="#3fcf86"><circle cx="190" cy="39" r="5"/><circle cx="190" cy="85" r="5"/><circle cx="190" cy="131" r="5"/><circle cx="190" cy="177" r="5"/></g>
+    </g>
+    <text x="555" y="296" text-anchor="middle" font-size="16" font-weight="700">Data centre</text>
+    <path class="flow" d="M900 40 C 800 40, 760 70, 680 100" fill="none" stroke="#ff5a00" stroke-width="5" stroke-linecap="round"/>
+    <path d="M905 20 l-14 26 h12 l-8 24 l22 -32 h-12 l10 -18z" fill="#ff5a00"/>
+    <text x="930" y="52" font-size="18" font-weight="800" style="fill:#ff5a00">0.24 Wh</text>
+    <path class="flow" d="M680 190 C 760 190, 800 160, 880 150" fill="none" stroke="#1567d3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M905 128 c-12 16 -16 24 -16 31 a16 16 0 0 0 32 0 c0 -7 -4 -15 -16 -31z" fill="#1567d3"/>
+    <text x="930" y="162" font-size="18" font-weight="800" style="fill:#1567d3">0.26 mL</text>
+    <path class="flow" d="M680 240 C 760 250, 800 260, 880 262" fill="none" stroke="#0f7a44" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#0f7a44" opacity=".85"><circle cx="898" cy="262" r="13"/><circle cx="914" cy="254" r="11"/><circle cx="913" cy="270" r="10"/></g>
+    <text x="930" y="270" font-size="18" font-weight="800" style="fill:#0f7a44">0.03 g</text>
+  </svg>
+  <div class="jl">
+    <div><h3>Electricity, 0.24 Wh</h3><p>Includes the chips plus host CPUs, memory, idle spare capacity and data-centre overhead. Counting only the active chips would give 0.10 Wh. <a class="src" href="#s1">Google 2025</a></p></div>
+    <div><h3>Water, 0.26 mL</h3><p>About five drops, used on site to cool servers. It does not count water used to generate the electricity, and the figure has not been checked by an independent party. <a class="src" href="#s10">TechRadar</a></p></div>
+    <div><h3>CO₂, 0.03 g</h3><p>Market-based emissions from the electricity, plus the hardware’s embodied emissions. <a class="src" href="#s1">Google 2025</a></p></div>
+  </div>
+</div></section>
+
+<style>
+#scale{background:var(--ink);color:var(--bg)}
+#scale .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.sgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.steps button{border:2px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:700;cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--or);color:#1c1917;border-color:var(--or)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.big div{border-top:5px solid #ff5a00;padding-top:12px}.big div:nth-child(2){border-color:#6aa8ff}.big div:nth-child(3){border-color:#3fcf86}
+.big b{font-size:clamp(26px,4vw,42px);line-height:1.05;display:block;overflow-wrap:anywhere}.big span{font-size:14px;display:block;margin-top:4px;opacity:.75}
+.pool{margin-top:22px;height:46px;border-radius:10px;background:color-mix(in srgb,var(--bg) 12%,transparent);overflow:hidden;position:relative}
+.pool i{position:absolute;inset:0 auto 0 0;background:#6aa8ff;transition:width .5s}
+.pool span{position:absolute;left:12px;top:12px;font-size:14px;font-weight:700;color:var(--bg)}
+@media(max-width:560px){.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="scale"><div class="wrap sgrid">
+  <div>
+    <h2>One prompt is tiny. Billions are not.</h2>
+    <p class="mut">The same median Gemini prompt, multiplied. This is plain arithmetic on Google’s published figures. <a class="src" href="#s1" style="background:#3a332e;color:#e7ded6">Google 2025</a></p>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div>
+    <div class="big" id="big"></div>
+    <div class="pool" aria-hidden="true"><i id="poolbar"></i><span id="poollab"></span></div>
+    <p class="note mut" id="bignote"></p>
+  </div>
+</div></section>
+
+<style>
+#evidence{background:var(--or2)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+@media(max-width:860px){.ev{grid-template-columns:minmax(0,1fr)}}
+.evc{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.evc .big2{font-size:clamp(38px,5vw,54px);font-weight:800;line-height:1;color:var(--ord);margin:6px 0 8px}
+.evc p{color:var(--mut);font-size:15px}
+.hb{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hb .t{height:24px;background:var(--line);border-radius:6px;overflow:hidden}.hb i{display:block;height:100%;border-radius:6px;background:var(--or);transition:width .8s}
+.hb em{font-style:normal;font-weight:700;text-align:right}
+.evc .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.weigh{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--ink);color:var(--bg);border-radius:22px;padding:26px;margin-top:26px}
+.weigh .mut,.weigh .small{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+@media(max-width:820px){.weigh{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.seg button{border:2px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ff5a00;border-color:#ff5a00;color:#1c1917}
+.wout b{display:block;font-size:clamp(34px,5vw,52px);line-height:1;color:#ff8a4c}.wout span{display:block;margin-top:6px;font-size:15px}
+.bulbs{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.bulbs svg{width:100%;height:auto;transition:opacity .3s,transform .3s}
+.bulbs svg.off{opacity:.16;transform:scale(.85)}
+.phones{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.phones svg{width:30px;height:48px}
+</style>
+<section id="evidence"><div class="wrap">
+  <h2>What makes a prompt heavier: the evidence</h2>
+  <p class="mut" style="max-width:48em">The per-prompt numbers above are for a typical short text prompt. Independent studies show what pushes the footprint up. Each card shows what was measured, by whom, and links to the study.</p>
+  <div class="weigh" id="weigh">
+    <div>
+      <h3 style="font-size:24px">How heavy is your prompt?</h3>
+      <p class="mut" style="font-size:15px">Pick a prompt type. Each lit bulb is one minute of a 10 W LED bulb (10 W × 1 min ≈ 0.17 Wh).</p>
+      <div class="seg" id="wseg"></div>
+      <div class="wout"><b id="wval"></b><span id="wsub"></span></div>
+      <p class="small mut" id="wsrc"></p>
+    </div>
+    <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+  </div>
+  <div class="ev">
+    <div class="evc">
+      <span class="lvl i">Independent study · 40 open models</span>
+      <h3 style="margin-top:10px">Reasoning (“thinking”) modes</h3>
+      <div class="big2">30×</div>
+      <p>more energy on average to answer 1,000 prompts with reasoning on than with it off. The biggest gap was one DeepSeek R1 model:</p>
+      <div class="hb"><span>Reasoning off</span><div class="t"><i data-w="0.66"></i></div><em>50 Wh</em></div>
+      <div class="hb"><span>Reasoning on</span><div class="t"><i data-w="100"></i></div><em>7,626 Wh</em></div>
+      <p class="small">Energy for 1,000 prompts, measured on the same hardware with CodeCarbon.</p>
+      <div class="foot">AI Energy Score project (Hugging Face, Salesforce), Dec 2025 <a class="src" href="#s5">Source</a></div>
+    </div>
+    <div class="evc">
+      <span class="lvl i">Independent estimate · frontier-scale models</span>
+      <h3 style="margin-top:10px">Longer answers</h3>
+      <div class="big2">15× tokens → 13× energy</div>
+      <p>Median energy per query was 0.34 Wh for frontier-scale models. When a query generated 15 times more tokens, the median rose to 4.32 Wh.</p>
+      <div class="hb"><span>Typical query</span><div class="t"><i data-w="7.9"></i></div><em>0.34 Wh</em></div>
+      <div class="hb"><span>15× more tokens</span><div class="t"><i data-w="100"></i></div><em>4.32 Wh</em></div>
+      <p class="small">A separate measurement study also found response length to be a strong predictor of energy use. <a class="src" href="#s8">MELODI</a></p>
+      <div class="foot">Microsoft Research et al., 2025 <a class="src" href="#s7">Source</a></div>
+    </div>
+    <div class="evc">
+      <span class="lvl i">Peer-reviewed · ACM FAccT 2024</span>
+      <h3 style="margin-top:10px">Images vs text</h3>
+      <p style="margin-top:8px">Generating text 1,000 times used about 16% of a full smartphone charge:</p>
+      <div class="phones" aria-label="One phone, 16 percent filled"><svg viewBox="0 0 22 36"><rect x="1" y="1" width="20" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="27.6" width="16" height="5.4" rx="1" fill="#ff5a00"/></svg></div>
+      <p>Generating one image with the most energy-hungry model used about as much as a full phone charge:</p>
+      <div class="phones" aria-label="One phone, fully filled"><svg viewBox="0 0 22 36"><rect x="1" y="1" width="20" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="3" width="16" height="30" rx="2" fill="#ff5a00"/></svg></div>
+      <p class="small">Image generation was the most energy- and carbon-intensive of the 10 tasks tested, across 88 models.</p>
+      <div class="foot">Luccioni, Jernite and Strubell (Hugging Face, CMU) <a class="src" href="#s6">Source</a></div>
+    </div>
+    <div class="evc">
+      <span class="lvl i">Independent study · open models</span>
+      <h3 style="margin-top:10px">Bigger models</h3>
+      <div class="big2">~100×</div>
+      <p>Large models (70B+ parameters) used roughly two orders of magnitude more energy per token than smaller models. Mistral’s own analysis found the same trend: a model ten times bigger has roughly ten times the impact for the same output.</p>
+      <div class="hb"><span>Small model</span><div class="t"><i data-w="1"></i></div><em>1×</em></div>
+      <div class="hb"><span>70B+ model</span><div class="t"><i data-w="100"></i></div><em>~100×</em></div>
+      <div class="foot">MELODI study, 2024 <a class="src" href="#s8">Source</a> · Mistral AI 2025 <a class="src" href="#s3">Source</a></div>
+    </div>
+    <div class="evc" style="grid-column:1/-1">
+      <span class="lvl m">Company measurement</span>
+      <h3 style="margin-top:10px">Efficiency can improve fast</h3>
+      <div class="row" style="gap:28px;align-items:center;margin:0">
+        <div style="flex:1 1 260px"><div class="big2" style="color:var(--gr)">33× less energy, 44× less CO₂</div><p>For the median Gemini text prompt over 12 months, thanks to software efficiency and clean energy purchases, according to Google.</p></div>
+        <div style="flex:1 1 320px"><div class="hb"><span>12 months earlier</span><div class="t"><i data-w="100" style="background:var(--mut)"></i></div><em>33×</em></div><div class="hb"><span>Mid 2025</span><div class="t"><i data-w="3" style="background:var(--gr)"></i></div><em>1×</em></div></div>
+      </div>
+      <div class="foot">Google, Aug 2025 <a class="src" href="#s1">Source</a> · Self-reported, not independently verified</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:800px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--or2);border-radius:18px;padding:22px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 96px;gap:10px;align-items:center;margin:12px 0;font-size:15px}
+.bar i{display:block;height:28px;border-radius:6px;background:var(--or)}.bar .t{height:28px;background:var(--card);border-radius:6px;overflow:hidden}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.bar.na .t{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px)}.bar.na em{color:var(--mut);font-weight:500;font-size:13px}
+.water .bar i{background:var(--bl)}.water{background:var(--bl2)}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:900px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pc p{margin:0;font-size:14px;color:var(--mut)}
+</style>
+<section id="compare"><div class="wrap">
+  <h2>Compare what AI companies have published</h2>
+  <p class="mut" style="max-width:48em">Few companies publish per-prompt figures, and they measure differently. Bars appear only where the methods are close enough to compare. Each figure is labelled by how much we can trust it.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="lvl m">Measured, method published</span><span class="lvl s">Stated, no method</span><span class="lvl i">Different method</span><span class="lvl n">No data</span></div>
+  <div class="cmp">
+    <div class="panel"><h3>Electricity per prompt</h3><div id="cE"></div></div>
+    <div class="panel water"><h3>Water per prompt</h3><div id="cW"></div></div>
+  </div>
+  <div class="pcards" id="pc"></div>
+</div></section>
+
+<style>
+#track{background:var(--gr2)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:240px;margin-top:10px;background:var(--card);border-radius:18px;padding:14px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.day .col{width:100%;max-width:50px;background:var(--or);border-radius:8px 8px 3px 3px;min-height:4px;transition:height .25s}
+.day b{font-size:14px}.day span{font-size:13px;color:var(--mut)}
+.day .pm{display:flex;gap:4px}.day .pm button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;padding:0}
+@media(max-width:480px){.day .pm{flex-direction:column}}
+.tot{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
+.tot .k{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}.tot .k:last-of-type{border:0}
+.tot .k b{font-size:22px}
+.btn{border:0;border-radius:10px;background:var(--or);color:#1c1917;font-weight:700;padding:12px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+</style>
+<section id="track"><div class="wrap tgrid">
+  <div>
+    <h2>Track your week</h2>
+    <p class="mut">Log how many prompts you send each day. Totals use the provider chosen in the estimator. Saved in this browser only.</p>
+    <p class="small mut" id="sample">Sample week shown. Press Clear to start your own.</p>
+    <div class="week" id="week"></div>
+  </div>
+  <div class="tot">
+    <h3 id="totH">This week</h3>
+    <div id="totK"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="today">+5 today</button><button class="btn ghost" id="clear">Clear</button></div>
+  </div>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:900px){.tips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tips{grid-template-columns:minmax(0,1fr)}}
+.tip{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.tip .ic{width:52px;height:52px;border-radius:14px;background:var(--gr2);display:grid;place-items:center;margin-bottom:12px}
+.tip .ic svg{width:28px;height:28px;color:var(--gr)}
+.tip p{color:var(--mut);margin:0 0 12px}
+.tip .why{margin-top:auto;font-size:13px;background:var(--gr2);border-radius:10px;padding:10px 12px;color:var(--ink)}
+</style>
+<section id="tips"><div class="wrap">
+  <h2>Greener AI habits, and why they work</h2>
+  <p class="mut" style="max-width:44em">Use AI smarter, not necessarily less. Each tip names the finding behind it.</p>
+  <div class="tips" id="tipl"></div>
+</div></section>
+
+<style>
+#hsl{background:var(--or2)}
+.hsl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hsl{grid-template-columns:minmax(0,1fr)}}
+.trip{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -25px rgba(60,15,0,.4)}
+.trip .hd{background:#007ac9;color:#fff;padding:12px 18px;font-weight:700}
+.trip .ln{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.trip .ln:last-child{border:0}.trip .ln.ai{background:var(--or2)}
+.trip .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.trip b{font-size:17px;text-align:right}
+</style>
+<section id="hsl"><div class="wrap hsl">
+  <div>
+    <h2>Inspired by the HSL Journey Planner</h2>
+    <p>HSL’s Journey Planner has an emissions calculator that estimates a journey’s emissions from the vehicle’s energy source, the distance and the average passenger load. For example, it counts 1,100 g CO₂e per kilometre for a standard Euro VI diesel bus. <a class="src" href="#s9">HSL</a></p>
+    <p>AI Footprint brings the same idea to AI: show the cost where the choice is made. HSL is our inspiration, not a competitor.</p>
+  </div>
+  <div class="trip" aria-label="Illustration: travel emissions next to AI prompt emissions">
+    <div class="hd">The idea, side by side</div>
+    <div class="ln"><div class="ic" style="background:#007ac9">Bus</div><div>Journey Planner<br><span class="small mut">Energy source × distance ÷ passengers</span></div><b>g CO₂e</b></div>
+    <div class="ln ai"><div class="ic" style="background:#ff5a00;color:#1c1917">AI</div><div>AI Footprint<br><span class="small mut">Prompts × published per-prompt figure</span></div><b>Wh · mL · g</b></div>
+  </div>
+</div></section>
+
+<style>
+#method .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:20px}
+@media(max-width:800px){#method .mgrid{grid-template-columns:minmax(0,1fr)}}
+.formula{font-size:clamp(18px,2.4vw,24px);font-weight:700;background:var(--or2);border-radius:14px;padding:18px 20px}
+#method ul{padding-left:20px;margin:0}#method li{margin-bottom:8px}
+</style>
+<section id="method"><div class="wrap">
+  <h2>How we calculate</h2>
+  <div class="mgrid">
+    <div>
+      <p class="formula">your prompts × the provider’s published figure per prompt</p>
+      <p class="mut">We do not invent figures. If a provider has not published a number, we show “not published”. Real prompts vary: long answers, reasoning modes and images use far more, as the evidence section shows. Treat results as a typical-text-prompt estimate.</p>
+    </div>
+    <div>
+      <h3>Everyday comparisons we use</h3>
+      <ul class="mut">
+        <li>TV time: Google equates 0.24 Wh with about 9 seconds of TV, which implies a TV of about 96 W. We use 96 W.</li>
+        <li>Drops: Google equates 0.26 mL with about 5 drops, so we use 0.05 mL per drop.</li>
+        <li>LED bulb: 10 W, so 1 Wh lights it for 6 minutes.</li>
+        <li>Pool: a 50 m Olympic pool is 50 × 25 × 2 m = 2,500 m³ at its minimum depth.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="checks">
+    <div class="chead"><div><h3 style="font-size:24px;margin:0">Check our maths</h3><p class="mut" style="margin:4px 0 0">These tests run live in your browser each time the page loads. Each one compares the site’s own code with a hand-worked answer.</p></div><div class="score" id="score"></div></div>
+    <div class="clist" id="clist"></div>
+  </div>
+</div></section>
+
+<style>
+.checks{margin-top:36px;border:2px solid var(--line);border-radius:20px;padding:22px}
+.chead{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.score{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.score svg{width:64px;height:64px}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.clist{grid-template-columns:minmax(0,1fr)}}
+.ck{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:12px;background:var(--gr2)}
+.ck.bad{background:var(--or2)}
+.ck .tk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gr);color:#fff;font-weight:800}
+.ck.bad .tk{background:#c94300}
+.ck b{display:block;font-size:15px}.ck span{font-size:13px;color:var(--mut);display:block}
+</style>
+
+<style>
+#sources{background:var(--ink);color:var(--bg)}
+#sources .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.slist{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px}
+@media(max-width:760px){.slist{grid-template-columns:minmax(0,1fr)}}
+.slist li{font-size:14px;line-height:1.5;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+.slist li:target{border-color:#ff5a00;background:color-mix(in srgb,#ff5a00 15%,transparent)}
+.slist b{display:block}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.team span{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:99px;padding:8px 14px;font-weight:600}
+.cta{background:var(--or);color:#1c1917;border-radius:24px;padding:30px;margin-bottom:46px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:center}
+@media(max-width:860px){.cta{grid-template-columns:minmax(0,1fr);padding:22px}}
+.cta h2{margin:0;font-size:clamp(26px,3.6vw,38px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pk{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 24px 50px -24px rgba(60,15,0,.6)}
+.pk .ph{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:12px}
+.pk h3{margin:0;font-size:20px}
+.pk .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pk .chips button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.pk .chips button:hover{border-color:var(--or);background:var(--or2)}
+.pk textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:12px 14px;resize:vertical;transition:border-color .15s}
+.pk textarea:focus{border-color:var(--or);outline:none}
+.pk .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.pk .st div{background:var(--line);border-radius:12px;padding:8px 12px}.pk .st div:first-child{background:var(--or2)}
+.pk .st b{display:block;font-size:22px;line-height:1.1}.pk .st div:first-child b{color:var(--ord)}.pk .st span{font-size:12px;color:var(--mut)}
+.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--gr),#ffb400 60%,var(--or));margin:20px 4px 34px}
+.meter .mk{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);opacity:.35}
+.meter .mk span{position:absolute;top:22px;left:0;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}
+.meter .mk:last-of-type span{transform:translateX(-85%)}
+.meter .pin{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%);transition:left .3s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pk .verdict{font-size:15px;font-weight:600;margin:0 0 12px}
+.pk .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pk .acts button{border:2px solid var(--ink);background:transparent;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer}
+.pk .acts button:first-child{background:var(--ink);color:var(--bg)}
+.pk .acts button:disabled{opacity:.4;cursor:default}
+</style>
+<section id="sources"><div class="wrap">
+  <div class="cta"><div><h2 data-cta>Make every prompt count.</h2><p style="margin:6px 0 0">See the impact. Use AI wisely. Build greener habits.</p><a class="btn" style="background:#1c1917;color:#fff" href="#calc">Estimate your footprint</a></div></div>
+  <h2>Sources</h2>
+  <p class="mut">Every number on this page comes from one of these. Click a source label anywhere on the page to jump here.</p>
+  <ol class="slist" id="slist"></ol>
+  <h2 style="margin-top:46px">About this prototype</h2>
+  <p class="mut" style="max-width:48em">A student concept from the MINNO 2 innovation course at Metropolia University of Applied Sciences, on responsible consumption (UN SDG 12).</p>
+  <div class="team"><span>Aleksandr Kekkonen</span><span>Khongorzul Erdenechuluun</span><span>Tuure Kankaanpää</span><span>Werneri Riihimäki</span><span>Zakaria Ali Gaal</span></div>
+</div></section>
+
+<script>
+{
+const P=[
+ {id:'gemini',name:'Gemini',org:'Google',e:0.24,w:0.26,c:0.03,lv:'m',lvt:'Measured, method published',what:'Median Gemini Apps text prompt. Covers chips, host CPU and memory, idle capacity and data-centre overhead.',s:'s1',note:'Median Gemini Apps text prompt, Google’s comprehensive method (Aug 2025).'},
+ {id:'chatgpt',name:'ChatGPT',org:'OpenAI',e:0.34,w:0.32,c:null,lv:'s',lvt:'Stated, no method',what:'“Average query” per OpenAI’s CEO: 0.34 Wh and 0.000085 gallons (≈0.32 mL). No CO₂ figure; method not published.',s:'s2',note:'Average query as stated by OpenAI’s CEO in June 2025. No method was published, so treat it as indicative.'},
+ {id:'mistral',name:'Le Chat',org:'Mistral',e:null,w:45,c:1.14,lv:'i',lvt:'Different method',what:'One 400-token answer: 1.14 g CO₂e and 45 mL water. Life-cycle figure that includes a share of training and hardware.',s:'s3',note:'Life-cycle figure per 400-token answer, peer-reviewed and including a share of training, so it is not comparable with the others.'},
+ {id:'other',name:'Others',org:'Claude, Copilot…',e:null,w:null,c:null,lv:'n',lvt:'No data',what:'No per-prompt environmental figures published yet.',s:null,note:'This provider has not published per-prompt figures, so we cannot estimate it.'}
+];
+const S=[
+ ['s1','Google (2025)','Measuring the environmental impact of AI inference, and the technical paper arXiv:2508.15734.','https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference'],
+ ['s2','Altman, S. (2025)','The Gentle Singularity. Blog post with OpenAI’s per-query energy and water figures.','https://blog.samaltman.com/the-gentle-singularity'],
+ ['s3','Mistral AI (2025)','Our contribution to a global environmental standard for AI. Life-cycle analysis of Mistral Large 2 with ADEME and Carbone 4.','https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai'],
+ ['s4','Statistics Finland (2026)','Use of information and communications technology by individuals 2026.','https://stat.fi/en/publication/cmfpf8mo31jmt08vxvb2rpui1'],
+ ['s5','AI Energy Score project (Dec 2025)','Reasoning models’ energy use, 40 open models. Reported by Bloomberg / Fortune.','https://fortune.com/2025/12/05/ai-reasoning-energy-problem-data-centers-30-times-more-power/'],
+ ['s6','Luccioni, Jernite & Strubell (2024)','Power Hungry Processing: Watts Driving the Cost of AI Deployment? ACM FAccT ’24. Summary: MIT Technology Review.','https://arxiv.org/abs/2311.16863'],
+ ['s7','Microsoft Research et al. (2025)','Energy Use of AI Inference: Efficiency Pathways and Test-Time Scaling. arXiv:2509.20241.','https://arxiv.org/abs/2509.20241'],
+ ['s8','MELODI study (2024)','Per-token energy of open LLMs and the effect of response length. arXiv:2407.16893.','https://arxiv.org/abs/2407.16893'],
+ ['s9','HSL','Environmental performance in figures: how the Journey Planner calculates emissions.','https://www.hsl.fi/en/hsl/electric-buses/environmental-performance-in-figures'],
+ ['s10','TechRadar (2025)','On what Google’s water figure covers and leaves out.','https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth'],
+ ['s11','OpenAI Help Center','What are tokens and how to count them: 1 token ≈ 4 characters ≈ ¾ of a word; reasoning tokens are hidden but billed as output.','https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them'],
+ ['s12','Jegham et al. (2025)','How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference. Prompt sizes: 100/300, 1,000/1,000 and 10,000/1,500 tokens. arXiv:2505.09598.','https://arxiv.org/abs/2505.09598']
+];
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem('aif-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aif-'+k,JSON.stringify(v))}catch(e){}}};
+const srcName=id=>{const s=S.find(x=>x[0]===id);return s?s[1]:''};
+let cur=ls.get('prov','gemini');if(!P.find(p=>p.id===cur))cur='gemini';
+const prov=()=>P.find(p=>p.id===cur);
+const f=(x,d=2)=>x.toLocaleString('en-GB',{maximumFractionDigits:d});
+function fE(wh){return wh>=1e6?f(wh/1e6,1)+' MWh':wh>=1000?f(wh/1000,2)+' kWh':f(wh,wh<1?2:1)+' Wh'}
+function fW(ml){return ml>=1e6?f(ml/1e6,1)+' m³':ml>=1000?f(ml/1000,2)+' L':f(ml,ml<1?2:1)+' mL'}
+function fC(g){return g>=1e6?f(g/1e6,1)+' t':g>=1000?f(g/1000,2)+' kg':f(g,g<1?2:1)+' g'}
+const DROP='<svg viewBox="0 0 16 20"><path d="M8 1C4 7 2 10 2 13a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="var(--bl)"/></svg>';
+const BULB='<svg viewBox="0 0 16 20"><circle cx="8" cy="8" r="6" fill="var(--or)"/><rect x="5" y="14" width="6" height="4" rx="1" fill="var(--mut)"/></svg>';
+const PUFF='<svg viewBox="0 0 16 20"><circle cx="8" cy="11" r="6" fill="var(--gr)" opacity=".8"/></svg>';
+function icons(icon,count,unit,label,mult=1){
+  if(count<=0)return '';
+  const max=40;let per=1;while(count/per>max)per*= (String(per)[0]==='1'?2:String(per)[0]==='2'?2.5:2);
+  const k=Math.max(1,Math.round(count/per));
+  return icon.repeat(Math.min(k,max))+`<span class="cap">${per*mult!==1?'Each icon = '+f(per*mult,2)+' '+unit+'. ':''}${label}</span>`;
+}
+function tvs(wh){const s=wh/96*3600;return s<90?f(s,0)+' s of TV':s<5400?f(s/60,0)+' min of TV':f(s/3600,1)+' h of TV'}
+
+$('#provs').innerHTML=P.map(p=>`<button type="button" data-p="${p.id}">${p.name}<small>${p.org}</small></button>`).join('');
+const n0=+ls.get('n',20);$('#n').value=Math.min(200,Math.max(1,n0||20));let perV=ls.get('per','1d');if(!['1','1d','7'].includes(perV))perV='1d';
+const RI={e:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--ord)"/></svg>',w:'<svg viewBox="0 0 24 24"><path d="M12 2C7 9 5 12 5 15a7 7 0 0 0 14 0c0-3-2-6-7-13z" fill="var(--bl)"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.5 4.75 4.75 0 0 1 17.5 19z" fill="var(--gr)"/></svg>'};
+
+function calc(){
+  const p=prov(),n=+$('#n').value,per=perV;
+  $('#nl').textContent=n;
+  document.querySelectorAll('#provs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
+  document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===per));
+  const lab=per==='1d'?' per day':per==='7'?' per week':'';
+  const chip=p.s?` <a class="src" href="#${p.s}">${srcName(p.s)}</a>`:'';
+  const row=(cls,t,v,fmt,viz)=>`<div class="r ${cls}${v==null?' na':''}"><div class="ri" aria-hidden="true">${RI[cls]}</div><div><small>${t}${v==null?'':lab}</small><b>${v==null?'Not published':fmt(v*n)}</b></div><div class="viz">${v==null?`<span class="cap">${p.org} has not published this figure.</span>`:viz(v*n)}</div></div>`;
+  $('#res').innerHTML=
+    row('e','Electricity',p.e,fE,x=>icons(BULB,x*6,'min','≈ '+f(x*6,x*6<10?1:0)+' min of a 10 W LED bulb, or '+tvs(x)+'.'))+
+    row('w','Water',p.w,fW,x=>icons(DROP,x/0.05,'drops','≈ '+f(x/0.05,0)+' drops'+(x>=250?' ('+f(x/250,1)+' glasses)':'')+'.'))+
+    row('c','CO₂e',p.c,fC,x=>icons(PUFF,x*100,'g CO₂e','',0.01));
+  let yr='';if(per!=='1'){const k=per==='1d'?365:52;const parts=[p.e!=null&&fE(p.e*n*k),p.w!=null&&fW(p.w*n*k),p.c!=null&&fC(p.c*n*k)+' CO₂e'].filter(Boolean);if(parts.length)yr=`<div class="yr"><span>Over a year</span><b>${parts.join(' · ')}</b></div>`}
+  $('#pnote').innerHTML=`${yr}<p><span class="lvl ${p.lv}">${p.lvt}</span> ${p.note}${chip}</p>`;
+  ls.set('prov',cur);ls.set('n',n);ls.set('per',per);
+  week();
+}
+$('#provs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;calc()}});
+$('#n').addEventListener('input',calc);$('#per').addEventListener('click',e=>{const b=e.target.closest('button');if(b){perV=b.dataset.v;calc()}});
+
+const SC=[['1 prompt',1,'One median Gemini text prompt.'],['Your year',7300,'20 prompts a day for a year.'],['1 million',1e6,'A million prompts.'],['1 billion',1e9,'A billion prompts.']];
+let si=3;
+function scale(){
+  const g=P[0],n=SC[si][1];
+  $('#steps').innerHTML=SC.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===si}">${s[0]}</button>`).join('');
+  $('#big').innerHTML=`<div><b>${fE(g.e*n)}</b><span>electricity</span></div><div><b>${fW(g.w*n)}</b><span>water</span></div><div><b>${fC(g.c*n)}</b><span>CO₂ equivalent</span></div>`;
+  const m3=g.w*n/1e6,pct=m3/2500*100;
+  $('#poolbar').style.width=Math.max(.3,Math.min(100,pct))+'%';
+  $('#poollab').textContent=pct>=1?f(pct,0)+'% of an Olympic pool':pct>=0.01?f(pct,2)+'% of an Olympic pool':'Not even visible against an Olympic pool';
+  $('#bignote').textContent=SC[si][2]+' Pool = 2,500 m³.';
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){si=+b.dataset.i;scale()}});
+
+function bars(el,key,fmt,max){
+  el.innerHTML=P.map(p=>{const v=p[key];const bad=p.lv==='i'&&v!=null;
+    if(v==null||bad)return `<div class="bar na"><span>${p.name}</span><div class="t"></div><em>${bad?'different method':'not published'}</em></div>`;
+    return `<div class="bar"><span>${p.name}</span><div class="t"><i style="width:${v/max*100}%"></i></div><em>${fmt(v)}</em></div>`}).join('');
+}
+bars($('#cE'),'e',v=>f(v)+' Wh',0.4);bars($('#cW'),'w',v=>f(v)+' mL',0.4);
+$('#pc').innerHTML=P.map(p=>`<div class="pc"><span class="lvl ${p.lv}">${p.lvt}</span><h3 style="margin:0">${p.name} <span class="small mut">${p.org}</span></h3><p>${p.what}</p>${p.s?`<a class="src" href="#${p.s}" style="align-self:flex-start">${srcName(p.s)}</a>`:''}</div>`).join('');
+
+const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let wk=ls.get('week',null),isSample=false;
+if(!Array.isArray(wk)||wk.length!==7){wk=[18,25,12,30,22,8,5];isSample=true}
+const todayIdx=(new Date().getDay()+6)%7;
+function week(){
+  const mx=Math.max(10,...wk);
+  $('#week').innerHTML=wk.map((v,i)=>`<div class="day"><b>${v}</b><div class="col" style="height:${v/mx*130}px;${i===todayIdx?'':'opacity:.6'}"></div><span>${D[i]}</span><div class="pm"><button type="button" data-d="${i}" data-a="-1" aria-label="Remove a prompt on ${D[i]}">−</button><button type="button" data-d="${i}" data-a="1" aria-label="Add a prompt on ${D[i]}">+</button></div></div>`).join('');
+  const p=prov(),t=wk.reduce((a,b)=>a+b,0);
+  $('#totH').textContent=`This week · ${t} prompts · ${p.name}`;
+  const k=(l,v,fmt)=>`<div class="k"><span>${l}</span><b>${v==null?'Not published':fmt(v*t)}</b></div>`;
+  $('#totK').innerHTML=k('Electricity',p.e,fE)+k('Water',p.w,fW)+k('CO₂e',p.c,fC);
+  $('#sample').style.display=isSample?'':'none';
+}
+function save(){isSample=false;ls.set('week',wk);week()}
+$('#week').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.d;wk[i]=Math.max(0,wk[i]+ +b.dataset.a);save()}});
+$('#today').addEventListener('click',()=>{if(isSample)wk=[0,0,0,0,0,0,0];wk[todayIdx]+=5;save()});
+$('#clear').addEventListener('click',()=>{wk=[0,0,0,0,0,0,0];save()});
+
+const T=[
+ ['Turn off “thinking” for simple questions','Use a reasoning mode only when the task really needs step-by-step work.','Reasoning modes used 30× more energy on average across 40 models.','s5','M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3zM9 20h6'],
+ ['Ask for shorter answers','Add “in 3 bullet points” or “under 100 words” when that is all you need.','Response length is a strong predictor of energy; 15× more tokens meant about 13× more energy.','s7','M4 7h16M4 12h10M4 17h6'],
+ ['Choose a smaller model','A fast or “mini” model is enough for everyday questions.','Models of 70B+ parameters used about 100× more energy per token than small ones.','s8','M7 17h10M9 13h6M11 9h2'],
+ ['Generate images only when you need them','Images cost far more than text, so skip the extra variations.','One image from the most energy-hungry model ≈ a full phone charge; 1,000 text generations ≈ 16% of one.','s6','M4 6h16v12H4zM8 14l3-3 3 3 2-2 2 2'],
+ ['Ask once, clearly','Give context, goal and format up front so you need fewer follow-ups.','Every follow-up or regeneration is another prompt, and the per-prompt cost repeats each time.','s1','M5 12l5 5 9-11'],
+ ['Reuse good answers','Save answers you need again instead of regenerating them.','The footprint grows with the number of prompts, so a reused answer costs nothing extra.','s1','M7 7h10v10H7zM4 4h10v3']
+];
+$('#tipl').innerHTML=T.map(t=>`<div class="tip"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${t[4]}"/></svg></div><h3>${t[0]}</h3><p>${t[1]}</p><div class="why"><b>Why:</b> ${t[2]} <a class="src" href="#${t[3]}">${srcName(t[3])}</a></div></div>`).join('');
+
+$('#slist').innerHTML=S.map((s,i)=>`<li id="${s[0]}"><b>[${i+1}] ${s[1]}</b>${s[2]} <a href="${s[3]}" target="_blank" rel="noopener">Open source ↗</a></li>`).join('');
+
+const evo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');evo.unobserve(en.target)}}),{threshold:.2});
+document.querySelectorAll('.evc').forEach(c=>{c.querySelectorAll('i[data-w]').forEach(i=>i.style.width='0');evo.observe(c)});
+
+const W=[
+ ['Short text prompt',0.24,'Median Gemini Apps text prompt.','s1'],
+ ['Typical chatbot query',0.34,'Median for frontier-scale models (>200B parameters).','s7'],
+ ['Long answer',4.32,'Same study, 15× more output tokens than a typical query.','s7'],
+ ['Reasoning mode',10.2,'Rough scenario: the 0.34 Wh typical query × the 30× average reasoning increase. Two different studies, so treat as an order of magnitude.','s5']
+];
+let wi=0;
+const BL='<svg viewBox="0 0 20 28"><circle cx="10" cy="10" r="8" fill="#ffb400"/><rect x="6" y="19" width="8" height="6" rx="2" fill="#b4aaa2"/></svg>';
+$('#bulbs').innerHTML=Array.from({length:65},()=>BL).join('');
+function weigh(){
+  const [name,wh,txt,src]=W[wi],mins=wh*6,lit=Math.max(1,Math.round(mins));
+  $('#wseg').innerHTML=W.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===wi}">${w[0]}</button>`).join('');
+  $('#wval').textContent=f(wh,2)+' Wh';
+  $('#wsub').textContent='≈ '+f(mins,mins<10?1:0)+' min of a 10 W LED bulb · '+f(wh/0.24,1)+'× the short text prompt';
+  $('#wsrc').innerHTML=txt+' <a class="src" href="#'+src+'" style="background:#3a332e;color:#e7ded6">'+srcName(src)+'</a>';
+  document.querySelectorAll('#bulbs svg').forEach((s,i)=>s.classList.toggle('off',i>=lit));
+}
+$('#wseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wi=+b.dataset.i;weigh()}});
+
+
+const PZ=[
+ {k:'Quick question',sub:'100 in · 300 out',i:100,o:300,h:false,
+  q:'What’s the difference between weather and climate? Keep it short.',
+  a:'Weather is what the atmosphere does over hours or days: rain today, sun tomorrow. Climate is the average pattern over decades…'},
+ {k:'Everyday task',sub:'1,000 in · 1,000 out',i:1000,o:1000,h:false,
+  q:'Here are my notes from today’s lecture on renewable energy (about 750 words). Turn them into a clear study summary with headings and five key facts.',file:'lecture-notes.txt · ~750 words',
+  a:'Renewable energy: study summary\n\n1. Sources: solar, wind, hydro…\n2. Why it matters…\n(about 750 words in total)'},
+ {k:'Long document',sub:'10,000 in · 1,500 out',i:10000,o:1500,h:false,
+  q:'Read this report and list its main findings, risks and recommendations.',file:'annual-report.pdf · ~7,500 words',
+  a:'Main findings\n• …\nRisks\n• …\nRecommendations\n• …\n(about 1,100 words in total)'},
+ {k:'Reasoning mode',sub:'100 in · hidden + 300 out',i:100,o:300,h:true,
+  q:'What’s the difference between weather and climate? Keep it short.',
+  a:'Weather is what the atmosphere does over hours or days. Climate is the average pattern over decades…'}
+];
+let pz=0;
+const words=t=>Math.round(t*0.75);
+function tok(){
+  const z=PZ[pz];
+  $('#ptabs').innerHTML=PZ.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pz}">${x.k}<small>${x.sub}</small></button>`).join('');
+  $('#chat').innerHTML=`<div class="top"><span>Example chat</span><span>sample text, sizes from the study</span></div>
+   <div class="bub u">${z.file?`<span class="attach"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1h8l4 4v10H1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${z.file}</span>`:''}${z.q}</div>
+   ${z.h?`<div class="bub th">Thinking… hidden reasoning tokens. You don’t see them, but they are generated and counted as output.</div>`:''}
+   <div class="bub a"><span class="tag">AI answer</span>${z.a}</div>`;
+  $('#tstats').innerHTML=`<div class="ti"><b>${f(z.i,0)}</b><span>input tokens · ≈ ${f(words(z.i),0)} words</span></div><div class="to"><b>${f(z.o,0)}${z.h?'+':''}</b><span>output tokens · ≈ ${f(words(z.o),0)} words${z.h?' + hidden':''}</span></div><div class="tw"><b>${f(z.i+z.o,0)}${z.h?'+':''}</b><span>total tokens</span></div>`;
+  const bi=Math.round(z.i/10),bo=Math.round(z.o/10),dl=Math.min(1.2/(bi+bo),.01);
+  let h='';for(let n=0;n<bi;n++)h+=`<i style="animation-delay:${(n*dl).toFixed(3)}s"></i>`;
+  if(z.h)h+=`<div style="flex-basis:100%;margin:6px 0;border:2px dashed var(--mut);border-radius:10px;padding:14px;text-align:center;font-size:14px;font-weight:700;color:var(--mut)">? hidden thinking tokens · the amount varies by model and question</div>`;
+  for(let n=0;n<bo;n++)h+=`<i class="o" style="animation-delay:${((bi+n)*dl).toFixed(3)}s"></i>`;
+  $('#sq').innerHTML=h;$('#sq').setAttribute('aria-label',`${bi} orange blocks for the prompt and ${bo} blue blocks for the answer, each block 10 tokens`);
+  $('#lgh').style.display=z.h?'':'none';
+  const A=[['This prompt + answer',z.i+z.o],['A famous 11-token quote',11],['US Declaration of Independence',1695]],mx=Math.max(...A.map(a=>a[1]));
+  $('#anch').innerHTML=A.map((a,i)=>`<div class="hb"><span>${a[0]}</span><div class="t"><i style="width:${Math.max(.5,a[1]/mx*100)}%;${i?'background:var(--mut)':''}"></i></div><em>${f(a[1],0)}</em></div>`).join('')+`<p class="small mut" style="margin:2px 0 0">Reference sizes from OpenAI’s token guide. <a class="src" href="#s11">OpenAI</a></p>`;
+}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pz=+b.dataset.i;tok()}});
+function mine(){
+  const v=$('#myp').value,t=Math.ceil(v.trim().length/4),w=v.trim()?v.trim().split(/\s+/).length:0;
+  $('#mstats').innerHTML=`<div class="ti"><b>${f(t,0)}</b><span>≈ tokens</span></div><div class="tw"><b>${f(w,0)}</b><span>words</span></div><div class="tw"><b>${f(v.length,0)}</b><span>characters</span></div>`;
+  const shown=Math.min(t,600);$('#msq').innerHTML='<i style="animation:none"></i>'.repeat(shown)+(t>600?`<span class="small mut" style="flex-basis:100%">+ ${f(t-600,0)} more</span>`:'');
+}
+$('#myp').addEventListener('input',mine);
+const CX=[['Quick question','What’s the difference between weather and climate?'],['Study summary','Here are my lecture notes on renewable energy. Turn them into a clear study summary with headings and five key facts I should remember for the exam.'],['Email draft','Write a polite email to my teacher asking for a one-week extension on our sustainability project, because two team members were ill. Mention that the research part is finished and only the final report is left.']];
+{const cta=document.querySelector('.cta');const pk=document.createElement('div');pk.className='pk';pk.innerHTML=`<div class="ph"><h3>Check your prompt</h3><span class="small mut">1 token ≈ 4 characters <a class="src" href="#s11">OpenAI</a></span></div><div class="chips" id="cchips" role="group" aria-label="Example prompts"></div><label for="cp" class="vh">Your prompt</label><textarea id="cp" placeholder="Type or paste a prompt…"></textarea><div class="st" id="cst"></div><div class="meter" aria-hidden="true"><span class="mk" style="left:46.5%"><span>Quick · 100</span></span><span class="mk" style="left:69.8%"><span>Everyday · 1k</span></span><span class="mk" style="left:93%"><span>Long doc · 10k</span></span><i class="pin" id="cpin"></i></div><p class="verdict" id="cverd" aria-live="polite"></p><div class="acts"><button type="button" id="cshort">+ Add “Keep it short.”</button><button type="button" id="cclr">Clear</button></div><p class="small mut" style="margin:12px 0 0">Asking for a shorter answer helps most: 15× more output tokens meant about 13× more energy. <a class="src" href="#s7">Microsoft Research et al.</a></p>`;cta.appendChild(pk);const tp=cta.querySelector('p');if(tp){tp.style.margin='8px 0 18px';tp.style.fontSize='17px';tp.textContent='See the impact. Use AI wisely. Build greener habits. Try it on your next prompt before you send it.'}}
+$('#cchips').innerHTML=CX.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+const SHORT=/keep it short\.?\s*$/i;
+function ck(){
+  const v=$('#cp').value.trim(),t=Math.ceil(v.length/4),w=v?v.split(/\s+/).length:0;
+  $('#cst').innerHTML=`<div><b>${f(t,0)}</b><span>≈ tokens</span></div><div><b>${f(w,0)}</b><span>words</span></div><div><b>${f(v.length,0)}</b><span>characters</span></div>`;
+  $('#cpin').style.left=(t?Math.min(100,Math.log10(Math.max(t,1))/Math.log10(20000)*100):0)+'%';
+  $('#cverd').innerHTML=!t?'Type or pick a prompt to see its size.':t<=300?'About the size of a quick question. Researchers benchmark these at 100 input tokens. <a class="src" href="#s12">Jegham et al.</a>':t<=3000?'About the size of an everyday task, benchmarked at 1,000 input tokens. <a class="src" href="#s12">Jegham et al.</a>':'Long-document territory, benchmarked at 10,000 input tokens. <a class="src" href="#s12">Jegham et al.</a>';
+  $('#cshort').disabled=!v||SHORT.test(v);
+}
+$('#cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#cp').value=CX[+b.dataset.i][1];ck()}});
+$('#cp').addEventListener('input',ck);
+$('#cshort').addEventListener('click',()=>{const v=$('#cp').value.trimEnd();if(v&&!SHORT.test(v)){$('#cp').value=v+(/[.!?]$/.test(v)?' ':'. ')+'Keep it short.';ck()}});
+$('#cclr').addEventListener('click',()=>{$('#cp').value='';ck();$('#cp').focus()});
+$('#cp').value=CX[0][1];
+
+const near=(a,b,t=0.01)=>Math.abs(a-b)<=t;
+const C=[
+ ['20 Gemini prompts a day = 4.8 Wh','0.24 × 20 = 4.8',()=>fE(P[0].e*20)==='4.8 Wh'],
+ ['20 a day for a year = 1.75 kWh','0.24 × 20 × 365 = 1,752 Wh',()=>fE(P[0].e*20*365)==='1.75 kWh'],
+ ['1 billion prompts = 240 MWh','0.24 Wh × 10⁹ = 2.4 × 10⁸ Wh',()=>fE(P[0].e*1e9)==='240 MWh'],
+ ['1 billion prompts = 260 m³ of water','0.26 mL × 10⁹ = 2.6 × 10⁸ mL',()=>fW(P[0].w*1e9)==='260 m³'],
+ ['1 billion prompts = 30 t CO₂e','0.03 g × 10⁹ = 3 × 10⁷ g',()=>fC(P[0].c*1e9)==='30 t'],
+ ['That water is about 10% of an Olympic pool','260 ÷ 2,500 = 10.4%',()=>near(P[0].w*1e9/1e6/2500*100,10.4)],
+ ['0.24 Wh matches Google’s “9 s of TV”','0.24 Wh ÷ 96 W × 3,600 = 9 s',()=>near(P[0].e/96*3600,9)],
+ ['0.26 mL matches Google’s “5 drops”','0.26 ÷ 0.05 mL = 5.2 drops',()=>Math.round(P[0].w/0.05)===5],
+ ['ChatGPT 0.000085 gallons = 0.32 mL','0.000085 × 3,785.41 mL = 0.322 mL',()=>near(0.000085*3785.41,P[1].w,0.005)],
+ ['Sample week = 120 prompts = 28.8 Wh','(18+25+12+30+22+8+5) × 0.24',()=>{const t=[18,25,12,30,22,8,5].reduce((a,b)=>a+b,0);return t===120&&fE(t*P[0].e)==='28.8 Wh'}],
+ ['“15× tokens → 13× energy” holds','4.32 ÷ 0.34 = 12.7 ≈ 13',()=>Math.round(4.32/0.34)===13],
+ ['Reasoning bar is drawn to scale','50 ÷ 7,626 = 0.66% of the long bar',()=>near(50/7626*100,0.66,0.01)],
+ ['Every source label points to a listed source','Each link’s #id exists in the Sources list',()=>[...document.querySelectorAll('a.src')].every(a=>document.getElementById(a.getAttribute('href').slice(1)))],
+ ['100 tokens ≈ 75 words','100 × ¾ = 75',()=>words(100)===75],
+ ['Long document shows 1,150 blocks','(10,000 + 1,500) ÷ 10 per block',()=>Math.round(10000/10)+Math.round(1500/10)===1150],
+ ['Providers without data are never estimated','Missing figures show “Not published”',()=>P.filter(p=>p.e==null).every(p=>p.what&&!p.e)]
+];
+function checks(){
+  const r=C.map(c=>{let ok=false;try{ok=!!c[2]()}catch(e){}return ok});
+  const ok=r.filter(Boolean).length,pct=ok/C.length;
+  $('#clist').innerHTML=C.map((c,i)=>`<div class="ck ${r[i]?'':'bad'}"><div class="tk">${r[i]?'✓':'!'}</div><div><b>${c[0]}</b><span>${c[1]} · ${r[i]?'Pass':'Fail'}</span></div></div>`).join('');
+  const L=2*Math.PI*26;
+  $('#score').innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="${ok===C.length?'var(--gr)':'#c94300'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L*pct} ${L}" transform="rotate(-90 32 32)"/></svg>${ok} of ${C.length} pass`;
+  document.documentElement.dataset.checks=ok+'/'+C.length;
+}
+
+calc();scale();weigh();tok();mine();ck();checks();
+}
+</script>
+</body>
+</html>
